@@ -8,6 +8,10 @@ from collections.abc import Callable
 from datetime import timedelta
 
 UNITS: dict[str, float] = {
+    "us": 0.000001,
+    "\u00b5s": 0.000001,
+    "microsecond": 0.000001,
+    "microseconds": 0.000001,
     "ms": 0.001,
     "msec": 0.001,
     "millisecond": 0.001,
@@ -36,7 +40,7 @@ UNITS: dict[str, float] = {
     "weeks": 604800,
 }
 AMBIGUOUS = {"y", "yr", "year", "years", "mo", "month", "months"}
-PART_RE = re.compile(r"(\d+(?:\.\d+)?|\.\d+)\s*([a-zA-Z]+)")
+PART_RE = re.compile(r"(\d+(?:\.\d+)?|\.\d+)\s*([a-zA-Z\u00b5]+)")
 ISO_RE = re.compile(
     r"^P(?!$)(?:(?P<w>\d+(?:[.,]\d+)?)W)?(?:(?P<d>\d+(?:[.,]\d+)?)D)?"
     r"(?:T(?=\d)(?:(?P<h>\d+(?:[.,]\d+)?)H)?(?:(?P<m>\d+(?:[.,]\d+)?)M)?(?:(?P<s>\d+(?:[.,]\d+)?)S)?)?$"
@@ -186,13 +190,13 @@ def format_duration(
         raise ValueError(f"largest must be one of {keys}")
     steps = _STEPS[keys.index(largest) :]
     parts: list[tuple[str, str, float]] = []
-    rem = round(total, 3)
+    rem = round(total, 6)
     for short, word, size in steps:
         if size == 1:
-            qty = round(rem, 3)
+            qty = round(rem, 6)
         else:
             qty = rem // size
-            rem = round(rem - qty * size, 3)
+            rem = round(rem - qty * size, 6)
         if qty:
             parts.append((short, word, qty))
     if style == "iso":
@@ -212,4 +216,4 @@ def format_duration(
 
 
 def _num(q: float) -> str:
-    return str(int(q)) if float(q).is_integer() else f"{q:.3f}".rstrip("0").rstrip(".")
+    return str(int(q)) if float(q).is_integer() else f"{q:.6f}".rstrip("0").rstrip(".")

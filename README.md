@@ -42,7 +42,7 @@ duration-kit "2 days" --to iso     # P2D
 
 ## Units
 
-`ms`, `s`, `m`/`min`, `h`, `d`, `w`, plus their word forms (`second(s)`, `minute(s)`, `hour(s)`, `day(s)`, `week(s)`). `m` always means minutes; months are not supported on purpose.
+`us`/`µs`, `ms`, `s`, `m`/`min`, `h`, `d`, `w`, plus their word forms (`second(s)`, `minute(s)`, `hour(s)`, `day(s)`, `week(s)`). `m` always means minutes; months are not supported on purpose.
 
 ## FAQ
 
@@ -59,7 +59,6 @@ Python 3.11+, no runtime dependencies. Wheels and an sdist are attached to each 
 ## Roadmap and good first issues
 
 - Pydantic and attrs field helpers in an optional extra
-- Microsecond (`us`) unit
 - Localised verbose output (Bangla first)
 - Rounding options for `format_duration`
 - `click` ParamType
