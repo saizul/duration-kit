@@ -6,6 +6,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- Microsecond unit (`us`, `µs`, `microseconds`) and microsecond precision in formatting.
 - `duration_type()` helper for argparse arguments.
 
 ## [0.1.0] - 2026-12-01

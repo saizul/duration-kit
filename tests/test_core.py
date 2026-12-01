@@ -141,3 +141,13 @@ def test_round_trip(text):
     assert parse(format_duration(secs)) == secs
     assert parse(format_duration(secs, style="iso")) == secs
     assert parse(format_duration(secs, style="verbose")) == secs
+
+
+@pytest.mark.parametrize("text", ["250us", "250\u00b5s", "250 microseconds"])
+def test_microseconds(text):
+    assert parse(text) == pytest.approx(0.00025)
+
+
+def test_format_sub_millisecond():
+    assert format_duration(0.00025) == "0.00025s"
+    assert parse(format_duration(1.000250)) == pytest.approx(1.00025)

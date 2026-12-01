@@ -21,7 +21,6 @@ All four must pass; CI runs them on Python 3.11, 3.12 and 3.13. Tests never touc
 ## Good first issues
 
 - Pydantic and attrs field helpers in an optional extra
-- Microsecond (`us`) unit
 - Localised verbose output (Bangla first)
 - Rounding options for `format_duration`
 - `click` ParamType
