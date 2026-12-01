@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import math
 import re
+from collections.abc import Callable
 from datetime import timedelta
 
 UNITS: dict[str, float] = {
@@ -137,6 +138,24 @@ def parse(
 def parse_timedelta(text: str | float | timedelta, **kwargs: object) -> timedelta:
     """Like parse() but returns a datetime.timedelta."""
     return timedelta(seconds=parse(text, **kwargs))  # type: ignore[arg-type]
+
+
+def duration_type(
+    *,
+    default_unit: str | None = "s",
+    min: str | float | None = None,
+    max: str | float | None = None,
+) -> Callable[[str], float]:
+    """argparse `type=` helper: `p.add_argument("--timeout", type=duration_type(max="5m"))`."""
+    import argparse
+
+    def convert(text: str) -> float:
+        try:
+            return parse(text, default_unit=default_unit, min=min, max=max)
+        except DurationError as exc:
+            raise argparse.ArgumentTypeError(str(exc)) from None
+
+    return convert
 
 
 _STEPS = [

@@ -21,6 +21,7 @@ Timeouts, cache TTLs, retry windows and cron grace periods all end up as strings
 - Format as compact (`1h30m`), verbose (`1 hour 30 minutes`), ISO (`PT1H30M`) or clock (`01:30:00`)
 - Bounds: `min`/`max` arguments for config validation; negative values only with `allow_negative=True`
 - Returns float seconds or `datetime.timedelta`
+- `duration_type(max="5m")` as an argparse `type=` with clean error messages
 
 ## Quick start
 
@@ -58,7 +59,6 @@ Python 3.11+, no runtime dependencies. Wheels and an sdist are attached to each 
 ## Roadmap and good first issues
 
 - Pydantic and attrs field helpers in an optional extra
-- `argparse` type helper `duration_type(min=..., max=...)`
 - Microsecond (`us`) unit
 - Localised verbose output (Bangla first)
 - Rounding options for `format_duration`
